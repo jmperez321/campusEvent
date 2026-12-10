@@ -1,0 +1,40 @@
+### GET all events
+GET http://localhost:8080/api/v1/events
+
+### GET by id
+GET http://localhost:8080/api/v1/events/1
+
+### GET by title
+GET http://localhost:8080/api/v1/events?title=Taller%20de%20Spring%20Boot%203
+
+### GET by status (PLANNED, CANCELLED, COMPLETED)
+GET http://localhost:8080/api/v1/events?status=PLANNED
+
+### POST
+POST http://localhost:8080/api/v1/events
+Content-Type: application/json
+
+{
+  "title": "Hackathon Campus 2026",
+  "description": "Desarrollo de prototipos en 24 horas.",
+  "location": "Laboratorio de Informática 3",
+  "startDateTime": "2026-12-20T09:00:00",
+  "endDateTime": "2026-12-21T09:00:00",
+  "status": "PLANNED"
+}
+
+### PUT (sobre el ID 5 recién creado)
+PUT http://localhost:8080/api/v1/events/5
+Content-Type: application/json
+
+{
+  "title": "Hackathon Campus 2026 - Edición Invierno",
+  "description": "Desarrollo de prototipos en 24 horas con premios.",
+  "location": "Aula Magna - Edificio A",
+  "startDateTime": "2026-12-20T09:00:00",
+  "endDateTime": "2026-12-21T09:00:00",
+  "status": "COMPLETED"
+}
+
+### DELETE (sobre el ID 5)
+DELETE http://localhost:8080/api/v1/events/5

@@ -1,0 +1,40 @@
+### GET all registrations
+GET http://localhost:8080/api/v1/registrations
+
+### GET by id
+GET http://localhost:8080/api/v1/registrations/1
+
+### GET by eventId (inscripciones del evento 1)
+GET http://localhost:8080/api/v1/registrations?eventId=1
+
+### GET by participantId (inscripciones del participante 1)
+GET http://localhost:8080/api/v1/registrations?participantId=1
+
+### POST (inscribir al participante 3 en el evento 2 - asigna fecha hoy y REGISTERED)
+POST http://localhost:8080/api/v1/registrations
+Content-Type: application/json
+
+{
+  "eventId": 2,
+  "participantId": 3
+}
+
+### POST duplicado (debe devolver 409 Conflict porque ya existe en data.sql)
+POST http://localhost:8080/api/v1/registrations
+Content-Type: application/json
+
+{
+  "eventId": 1,
+  "participantId": 1
+}
+
+### PUT (cambiar estado de la inscripción 6 recién creada a ATTENDED)
+PUT http://localhost:8080/api/v1/registrations/6
+Content-Type: application/json
+
+{
+  "status": "ATTENDED"
+}
+
+### DELETE (eliminar la inscripción 6)
+DELETE http://localhost:8080/api/v1/registrations/6

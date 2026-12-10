@@ -1,0 +1,29 @@
+### GET all participants
+GET http://localhost:8080/api/v1/participants
+
+### GET by id
+GET http://localhost:8080/api/v1/participants/1
+
+### GET by name
+GET http://localhost:8080/api/v1/participants?name=Laura%20Garc%C3%ADa
+
+### POST
+POST http://localhost:8080/api/v1/participants
+Content-Type: application/json
+
+{
+  "name": "Sofía Navarro",
+  "email": "sofia.navarro@campus.edu"
+}
+
+### PUT (sobre el ID 5 recién creado)
+PUT http://localhost:8080/api/v1/participants/5
+Content-Type: application/json
+
+{
+  "name": "Sofía Navarro Ruiz",
+  "email": "sofia.navarro@campus.edu"
+}
+
+### DELETE (sobre el ID 5)
+DELETE http://localhost:8080/api/v1/participants/5

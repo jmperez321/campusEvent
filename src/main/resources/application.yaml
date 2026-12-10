@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: campusevent
+
+  jpa:
+    defer-datasource-initialization: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
