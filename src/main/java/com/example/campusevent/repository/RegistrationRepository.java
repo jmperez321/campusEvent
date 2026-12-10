@@ -1,7 +1,5 @@
 package com.example.campusevent.repository;
 
-import com.example.campusevent.model.Event;
-import com.example.campusevent.model.EventStatus;
 import com.example.campusevent.model.Registration;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
