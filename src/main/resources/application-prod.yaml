@@ -5,7 +5,7 @@ spring:
       # always -> executa els scripts sempre (necessari amb PostgreSQL, que no és incrustada)
       # embedded -> només amb BD incrustades (H2...); és el valor per defecte
       # never -> no els executa mai
-      mode: never
+      mode: always
       # Codificació dels fitxers .sql
       encoding: UTF-8
 
@@ -29,7 +29,7 @@ spring:
       #   create      -> esborra i torna a crear l'esquema a cada arrencada (es perden les dades)
       #   create-drop -> com create, i a més esborra l'esquema en aturar l'aplicació
       # En producció real s'usa validate o none.
-      ddl-auto: validate
+      ddl-auto: create
 
     # Executa data.sql DESPRÉS que Hibernate hagi creat les taules.
     defer-datasource-initialization: true
