@@ -1,0 +1,40 @@
+spring:
+  # Inicialització de la base de dades amb scripts (schema.sql i data.sql a resources)
+  sql:
+    init:
+      # always -> executa els scripts sempre (necessari amb PostgreSQL, que no és incrustada)
+      # embedded -> només amb BD incrustades (H2...); és el valor per defecte
+      # never -> no els executa mai
+      mode: never
+      # Codificació dels fitxers .sql
+      encoding: UTF-8
+
+  # Connexió a la base de dades PostgreSQL (al contenidor LXD)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fullstack
+    #url: ${DB_URL}   # alternativa: llegir la URL d'una variable d'entorn (no deixar credencials al codi)
+    username: jmperez
+    password: jmperez
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    # Dialecte SQL de Hibernate per a aquest SGBD. Normalment es detecta sol,
+    # així que aquesta línia és opcional.
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      # Què fa Hibernate amb l'esquema (taules) en arrencar:
+      #   none        -> no fa res
+      #   validate    -> comprova que les taules coincideixen amb les entitats, sense modificar-les
+      #   update      -> crea/afegeix taules i columnes que falten, sense esborrar res
+      #   create      -> esborra i torna a crear l'esquema a cada arrencada (es perden les dades)
+      #   create-drop -> com create, i a més esborra l'esquema en aturar l'aplicació
+      # En producció real s'usa validate o none.
+      ddl-auto: validate
+
+    # Executa data.sql DESPRÉS que Hibernate hagi creat les taules.
+    defer-datasource-initialization: true
+
+  # Ajust opcional del pool de connexions Hikari (descomenta si cal)
+  # datasource:
+  #   hikari:
+  #     maximum-pool-size: 10
